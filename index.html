@@ -1,0 +1,2199 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: gap: content: https://gstatic.com; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'">
+    <title>TimeMirror Social Edition - 24h Reality & Ethical Action</title>
+    <style>
+        /* ==========================================================================
+           1. グローバルデザインシステム変数 & カラーパレット
+           ========================================================================== */
+        :root {
+            --primary-grad: linear-gradient(135deg, #0ec87b 0%, #22c55e 35%, #3b82f6 75%, #6366f1 100%);
+            --schedule-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --cases-grad: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --action-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            --explain-grad: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+            --gold-grad: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            --danger-grad: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            --adalo-green: #0ec87b;
+            --adalo-blue: #3182ce;
+            --adalo-red: #e53e3e;
+            --bg-main: #f8fafc;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        /* カテゴリー別専用カラー定義 */
+        .bg-study { background-color: #3b82f6 !important; color: #ffffff !important; }
+        .bg-club { background-color: #f97316 !important; color: #ffffff !important; }
+        .bg-sleep { background-color: #8b5cf6 !important; color: #ffffff !important; }
+        .bg-work { background-color: #ef4444 !important; color: #ffffff !important; }
+        .bg-free { background-color: #10b981 !important; color: #ffffff !important; }
+        .bg-meal { background-color: #f59e0b !important; color: #1e293b !important; }
+        .bg-other { background-color: #94a3b8 !important; color: #ffffff !important; }
+
+        /* 基本構造ベース */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            box-sizing: border-box;
+            padding-bottom: 115px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* 各種アニメーションビュー制御 */
+        .app-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .app-view.active-view {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* グラデーションヘッダー */
+        .adalo-header {
+            background: var(--primary-grad);
+            padding: 40px 24px 30px 24px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.15), 0 4px 12px rgba(16, 185, 129, 0.08);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .adalo-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+        }
+        .header-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.92);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .header-main-title {
+            font-size: 2.15rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 6px 0;
+            letter-spacing: -0.8px;
+        }
+        .header-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.55;
+            margin: 0;
+            font-weight: 500;
+        }
+        .adalo-header.view-sched-header { background: var(--schedule-grad); }
+        .adalo-header.view-cases-header { background: var(--cases-grad); }
+        .adalo-header.view-action-header { background: var(--action-grad); }
+        .adalo-header.view-expl-header { background: var(--explain-grad); }
+        /* ==========================================================================
+           2. サブメニュー・トグルスイッチ・タイポグラフィ
+           ========================================================================== */
+        .toggle-menu {
+            display: flex;
+            gap: 18px;
+            padding: 16px 20px 0 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 12px;
+            background: #ffffff;
+            overflow-x: auto;
+        }
+        .toggle-item {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--text-sub);
+            padding-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+        .toggle-item.active {
+            color: var(--adalo-green);
+        }
+        .toggle-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3.5px;
+            background-color: var(--adalo-green);
+            border-radius: 2px;
+        }
+
+        .section-headline {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #0f172a;
+            padding: 20px 20px 4px 20px;
+            margin: 0;
+            letter-spacing: -0.3px;
+        }
+        .section-subheadline {
+            font-size: 0.79rem;
+            color: var(--text-sub);
+            padding: 0 20px;
+            margin: 0 0 14px 0;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 0 20px;
+            margin-bottom: 16px;
+        }
+        .badge-card {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: #475569;
+            border: 1px solid var(--border-color);
+        }
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        /* ==========================================================================
+           3. メインカード・深刻さ警告バナー・出典表示ボックス
+           ========================================================================== */
+        .main-card {
+            background: #ffffff;
+            border-radius: 20px;
+            margin: 0 16px 18px 16px;
+            padding: 22px 18px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        .reality-alert-banner {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border: 1.5px solid #fca5a5;
+            border-left: 6px solid #dc2626;
+            border-radius: 16px;
+            margin: 0 16px 18px 16px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+        }
+        .reality-alert-title {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #991b1b;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .reality-alert-desc {
+            font-size: 0.8rem;
+            color: #7f1d1d;
+            line-height: 1.55;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+        .source-citation-box {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.72rem;
+            color: #475569;
+            line-height: 1.45;
+        }
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 14px;
+        }
+        .card-main-title {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin: 0;
+            letter-spacing: -0.2px;
+        }
+        .card-main-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            margin: 4px 0 0 0;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           4. 24時間バーティカルタイムライン
+           ========================================================================== */
+        .graph-viewport {
+            display: flex;
+            position: relative;
+            margin-top: 20px;
+            height: 480px;
+        }
+        .graph-time-axis {
+            width: 46px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #94a3b8;
+            height: 480px;
+            border-right: 1px solid #edf2f7;
+            padding-right: 8px;
+            box-sizing: border-box;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+        .graph-columns-container {
+            display: flex;
+            flex: 1;
+            justify-content: space-around;
+            padding-left: 12px;
+            position: relative;
+            height: 480px;
+        }
+        .column-title-label {
+            position: absolute;
+            top: -26px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #1e293b;
+            width: 44%;
+            text-align: center;
+        }
+        .label-left { left: 3%; }
+        .label-right { right: 3%; }
+
+        .grid-background {
+            position: absolute;
+            left: 12px; right: 0; top: 0; bottom: 0;
+            display: flex;
+            flex-direction: column;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .grid-row {
+            height: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            box-sizing: border-box;
+        }
+        .grid-row:nth-child(3n) {
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .bar-rail {
+            width: 44%;
+            height: 480px;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            z-index: 2;
+            overflow: hidden;
+        }
+        .schedule-slice {
+            position: absolute;
+            left: 0; right: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            box-sizing: border-box;
+            cursor: pointer;
+            padding: 4px 7px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+        }
+        .schedule-slice:active {
+            transform: scale(0.97);
+            filter: brightness(0.95);
+        }
+        .slice-text {
+            font-size: 0.68rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==========================================================================
+           5. アクションボタン・外部リンクボタン
+           ========================================================================== */
+        .action-button-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 16px;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+        .adalo-btn {
+            background-color: var(--adalo-green);
+            color: #ffffff;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 26px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(14, 199, 123, 0.25);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .adalo-btn-secondary {
+            background-color: #e6fffa;
+            color: #01985a;
+            border: 1px solid #b2f5ea;
+            box-shadow: none;
+        }
+        .adalo-btn-unicef {
+            background: linear-gradient(135deg, #00aeef 0%, #0284c7 100%);
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(2, 132, 199, 0.25);
+        }
+        .adalo-btn-donate {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.25);
+        }
+        .adalo-btn:active {
+            transform: scale(0.98);
+            opacity: 0.95;
+        }
+        /* ==========================================================================
+           6. 詳細ポップアップ・横棒グラフ・自己診断カード
+           ========================================================================== */
+        .info-detail-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            margin: 0 16px 20px 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border-left: 6px solid #94a3b8;
+        }
+        .info-detail-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 6px 0;
+        }
+        .info-detail-text {
+            font-size: 0.8rem;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .bar-chart-row {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .bar-chart-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .bar-chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .bar-track-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bar-item-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .bar-who-label {
+            width: 58px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #475569;
+            flex-shrink: 0;
+        }
+        .bar-track {
+            flex: 1;
+            height: 14px;
+            background-color: #f1f5f9;
+            border-radius: 7px;
+            overflow: hidden;
+            position: relative;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 7px;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bar-val-text {
+            width: 42px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-align: right;
+            color: #0f172a;
+            flex-shrink: 0;
+        }
+
+        .self-check-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .self-check-title {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #166534;
+            margin: 0 0 6px 0;
+        }
+        .self-check-msg {
+            font-size: 0.8rem;
+            color: #14532d;
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           7. アクション・ポイントシステム & アニメーション演出
+           ========================================================================== */
+        .point-hero-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            margin: 18px 16px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+        .point-hero-card::after {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 140px; height: 140px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .rank-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-grad);
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 1.4rem;
+            padding: 10px 22px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+            letter-spacing: 0.5px;
+        }
+        .point-big-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #fbbf24;
+            line-height: 1.1;
+            margin: 4px 0;
+            font-variant-numeric: tabular-nums;
+            transition: transform 0.2s ease;
+        }
+        .point-big-number.pop-anim {
+            transform: scale(1.18);
+            color: #fde047;
+        }
+        .rank-progress-bg {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 12px 0 6px 0;
+        }
+        .rank-progress-fill {
+            height: 100%;
+            background: var(--gold-grad);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .impact-stat-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .impact-mini-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* ポイント獲得祝福オーバーレイ＆紙吹雪 */
+        .pt-toast-banner {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: var(--gold-grad);
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 1rem;
+            padding: 14px 26px;
+            border-radius: 30px;
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45);
+            z-index: 9999;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+        .pt-toast-banner.show-toast {
+            transform: translateX(-50%) translateY(0);
+        }
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9998;
+            pointer-events: none;
+            animation: confettiFall 2.2s linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* フォト履歴カード */
+        .photo-log-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .photo-log-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            flex-shrink: 0;
+            background: #f1f5f9;
+        }
+
+        /* ==========================================================================
+           8. クイズ・ステップガイド・モーダル・ナビゲーション
+           ========================================================================== */
+        .quiz-option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .quiz-option-btn:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .quiz-option-btn.correct-ans {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
+        }
+        .quiz-option-btn.wrong-ans {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+
+        .guide-step-card {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .guide-step-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .guide-step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--explain-grad);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .adalo-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .adalo-modal.modal-open {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-body {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            max-height: 86vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 24px;
+            box-sizing: border-box;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .modal-headline {
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin: 0 0 6px 0;
+        }
+        .modal-subheadline {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            margin: 0 0 16px 0;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+        .input-group {
+            margin-bottom: 14px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .adalo-input {
+            width: 100%;
+            padding: 11px 13px;
+            font-size: 0.88rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .adalo-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #ffffff;
+        }
+        .modal-footer-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn-modal-save {
+            flex: 1;
+            background-color: var(--adalo-green);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-modal-close {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* 下部固定ナビゲーションバー */
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 18px 0;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+            z-index: 1500;
+        }
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 0.68rem;
+            font-weight: 800;
+            cursor: pointer;
+            gap: 3px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nav-tab.active {
+            color: var(--adalo-green);
+            transform: translateY(-2px);
+        }
+        .nav-tab-icon {
+            font-size: 1.3rem;
+        }
+        .list-item-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+        }
+        .list-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cat-pill {
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            min-width: 56px;
+            text-align: center;
+        }
+        .btn-delete-mini {
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- ポイント獲得祝福トースト -->
+    <div id="pt-toast-banner" class="pt-toast-banner">🎉 +100 pt 獲得しました！</div>
+
+    <!-- ==========================================
+         VIEW 1: 比較（メインタイムライン比較画面）
+         ========================================== -->
+    <div id="view-compare" class="app-view active-view">
+        <div class="adalo-header">
+            <p class="header-tag">TimeMirror Social Edition</p>
+            <h1 class="header-main-title">TimeMirror</h1>
+            <p class="header-desc">あなたの「1日の予定」と、世界の児童労働の「過酷な現実」を並べて可視化します。</p>
+        </div>
+
+        <div class="toggle-menu">
+            <div class="toggle-item active" onclick="switchCompareMode('today', this)">📅 24時間比較</div>
+            <div class="toggle-item" onclick="switchCompareMode('summary', this)">📊 グラフ＆自己診断</div>
+            <div class="toggle-item" onclick="switchCompareMode('quiz', this)">🎓 4択知識クイズ</div>
+        </div>
+
+        <!-- サブタブ①：24時間タイムライン比較 -->
+        <div id="compare-sub-today">
+            <h2 class="section-headline">比較する対象（児童労働の事例）</h2>
+            <p class="section-subheadline">ボタンを押して右側のタイムラインの事例を切り替えられます</p>
+
+            <div class="badge-list" id="case-selector-buttons" style="margin-bottom: 10px;"></div>
+
+            <!-- 深刻さを伝える衝撃警告バナー＆出典表示 -->
+            <div class="reality-alert-banner" id="reality-alert-box">
+                <p class="reality-alert-title" id="reality-alert-title">⚠️ 深刻な現実：労働時間と奪われた権利</p>
+                <p class="reality-alert-desc" id="reality-alert-desc">読み込み中...</p>
+                <div class="source-citation-box" id="reality-source-box">出典情報を読み込み中...</div>
+            </div>
+
+            <div class="badge-list">
+                <div class="badge-card"><span class="badge-dot bg-study"></span>勉強</div>
+                <div class="badge-card"><span class="badge-dot bg-club"></span>部活・運動</div>
+                <div class="badge-card"><span class="badge-dot bg-sleep"></span>睡眠</div>
+                <div class="badge-card"><span class="badge-dot bg-work"></span>労働・仕事</div>
+                <div class="badge-card"><span class="badge-dot bg-free"></span>自由・趣味</div>
+                <div class="badge-card"><span class="badge-dot bg-meal"></span>食事・生活</div>
+                <div class="badge-card"><span class="badge-dot bg-other"></span>移動・その他</div>
+            </div>
+
+            <div class="main-card">
+                <div class="card-header-flex">
+                    <div>
+                        <h3 class="card-main-title" id="compare-card-title">24時間タイムライン比較</h3>
+                        <p class="card-main-subtitle" id="compare-card-subtitle">左：あなたの予定 ／ 右：カカオ農園で働く子（変更不可）</p>
+                    </div>
+                </div>
+
+                <div class="graph-viewport">
+                    <div class="graph-time-axis" id="time-axis-labels"></div>
+                    <div class="graph-columns-container">
+                        <div class="grid-background" id="grid-bg-lines"></div>
+                        <div class="column-title-label label-left">あなたの予定</div>
+                        <div class="column-title-label label-right" id="right-col-label">カカオ農園の子</div>
+                        <div class="bar-rail" id="rail-plan"></div>
+                        <div class="bar-rail" id="rail-actual"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-detail-card" id="detail-popup-card">
+                <p class="info-detail-title" id="detail-title">💡 ブロックをタップして過酷な労働の実態を確認</p>
+                <p class="info-detail-text" id="detail-text">グラフ上の赤色（労働）や青色（勉強）のブロックをタップすると、その時間帯に起きている具体的な危険・労働環境の詳細が表示されます。</p>
+            </div>
+
+            <div class="action-button-row" style="flex-direction: column;">
+                <button class="adalo-btn" style="width:100%;" onclick="openAddModal()">＋ あなたの予定（左側）を追加して比較</button>
+                <a href="https://unicef.or.jp" target="_blank" rel="noopener noreferrer" class="adalo-btn adalo-btn-unicef" style="width:100%;">🌐 日本ユニセフ協会（UNICEF）児童労働の現実と支援 ↗</a>
+            </div>
+        </div>
+
+        <!-- サブタブ②：横棒グラフ分析＆あなたの1日自己診断 -->
+        <div id="compare-sub-summary" style="display:none;">
+            <h2 class="section-headline">あなたの1日 バランス自己診断</h2>
+            <p class="section-subheadline">日々のスケジュール管理・生活リズム改善に役立ちます</p>
+            <div style="padding: 0 16px;" id="self-diagnosis-area"></div>
+
+            <h2 class="section-headline">カテゴリー別 時間比較グラフ</h2>
+            <p class="section-subheadline">上段：あなた ／ 下段：選択中の児童労働事例（赤強調）</p>
+            <div class="main-card" id="summary-content-area"></div>
+        </div>
+
+        <!-- サブタブ③：4択知識クイズ（毎日挑戦・1日最大10pt） -->
+        <div id="compare-sub-quiz" style="display:none;">
+            <h2 class="section-headline">児童労働・フェアトレード 4択検定</h2>
+            <p class="section-subheadline">毎日挑戦OK！1問正解で「+5pt」（1日最大10ptまで獲得・毎日0時リセット）</p>
+            <div id="quiz-container-area"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 2: アクション＆ポイント（写真記録・寄付連動）
+         ========================================== -->
+    <div id="view-action" class="app-view">
+        <div class="adalo-header view-action-header">
+            <p class="header-tag">Ethical Action &amp; Rewards</p>
+            <h1 class="header-main-title">アクション＆ポイント</h1>
+            <p class="header-desc">フェアトレード商品の購入や寄付の写真を登録すると、アニメーションと共にポイントとランクが貯まります。</p>
+        </div>
+
+        <!-- ポイント＆ランクヒーローカード -->
+        <div class="point-hero-card">
+            <div class="rank-badge-pill" id="hero-rank-badge">🌱 ビギナー</div>
+            <div style="font-size:0.76rem; color:#94a3b8; font-weight:700;">現在の累計アクション・ポイント</div>
+            <div class="point-big-number" id="hero-point-num">0 <span style="font-size:1.1rem; color:#fde68a;">pt</span></div>
+
+            <div class="rank-progress-bg">
+                <div class="rank-progress-fill" id="hero-rank-bar"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#cbd5e1; font-weight:700;">
+                <span id="hero-next-rank-text">次のランクまであと 100 pt</span>
+                <span id="hero-rank-pct">0%</span>
+            </div>
+
+            <div class="impact-stat-row">
+                <div class="impact-mini-box">
+                    <div style="font-size:0.68rem; color:#94a3b8; font-weight:700;">フェアトレード購入</div>
+                    <div style="font-size:1.1rem; font-weight:900; color:#34d399; margin-top:2px;" id="hero-ft-count">0 回</div>
+                </div>
+                <div class="impact-mini-box">
+                    <div style="font-size:0.68rem; color:#94a3b8; font-weight:700;">累計寄付記録</div>
+                    <div style="font-size:1.1rem; font-weight:900; color:#fb923c; margin-top:2px;" id="hero-donate-yen">0 円</div>
+                </div>
+                <div class="impact-mini-box">
+                    <div style="font-size:0.68rem; color:#94a3b8; font-weight:700;">累計アクション記録</div>
+                    <div style="font-size:1.1rem; font-weight:900; color:#60a5fa; margin-top:2px;" id="hero-log-count">0 件</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-headline">写真を添付してポイントを貯める（上限なし）</h2>
+        <p class="section-subheadline">店名などの面倒な入力は不要！証拠の写真を1枚選ぶだけでOKです</p>
+
+        <div class="action-button-row" style="flex-direction: column;">
+            <button class="adalo-btn" style="width:100%;" onclick="openActionPhotoModal('fairtrade')">🍫 フェアトレード商品を購入（写真添付で +100pt）</button>
+            <button class="adalo-btn adalo-btn-donate" style="width:100%;" onclick="openActionPhotoModal('donate')">🤝 寄付・募金をした（スクショ添付で 100円＝100pt）</button>
+        </div>
+
+        <h2 class="section-headline">あなたのアクション履歴（フォトログ）</h2>
+        <p class="section-subheadline">これまでに登録した写真と獲得ポイントの記録です</p>
+        <div style="padding: 4px 16px 20px 16px;" id="action-history-list"></div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 3: 予定・実績リスト管理画面
+         ========================================== -->
+    <div id="view-schedule" class="app-view">
+        <div class="adalo-header view-sched-header">
+            <p class="header-tag">Schedule &amp; Life Manager</p>
+            <h1 class="header-main-title">あなたの予定管理</h1>
+            <p class="header-desc">自分の1日のスケジュールを整理し、睡眠・学習バランスを見直すツールとしても活用できます。</p>
+        </div>
+
+        <div class="action-button-row" style="margin-top:20px;">
+            <button class="adalo-btn" style="width:100%;" onclick="openAddModal()">＋ あなたの予定を追加</button>
+        </div>
+
+        <h2 class="section-headline">あなたの予定（編集・削除可能）</h2>
+        <div style="padding: 10px 16px;" id="list-plan-container"></div>
+
+        <h2 class="section-headline" id="list-actual-heading">選択中の事例（固定データ）</h2>
+        <div style="padding: 10px 16px;" id="list-actual-container"></div>
+
+        <div style="padding: 10px 16px 30px 16px;">
+            <button class="btn-modal-close" style="width:100%; background:#e2e8f0;" onclick="resetDemoData()">🔄 あなたの予定を初期サンプルに戻す</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 4: 事例一覧・オリジナル事例作成画面
+         ========================================== -->
+    <div id="view-cases" class="app-view">
+        <div class="adalo-header view-cases-header">
+            <p class="header-tag">Case Studies &amp; Creator</p>
+            <h1 class="header-main-title">児童労働の事例と出典</h1>
+            <p class="header-desc">国際機関（UNICEF・ILO等）の調査報告に基づく5つの過酷な事例と、自作事例の登録が行えます。</p>
+        </div>
+
+        <div class="action-button-row" style="margin-top:20px; margin-bottom:10px;">
+            <button class="adalo-btn" style="width:100%;" onclick="openNewCaseModal()">＋ 新しい事例を自分で調べて作成する</button>
+        </div>
+
+        <h2 class="section-headline">登録されている事例一覧（出典明記）</h2>
+        <p class="section-subheadline">ボタンを押すと、その人の過酷な1日を右側のタイムラインにセットします</p>
+
+        <div id="cases-list-container"></div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 5: わかりやすい使い方ガイド＆支援リンク画面
+         ========================================== -->
+    <div id="view-explain" class="app-view">
+        <div class="adalo-header view-expl-header">
+            <p class="header-tag">User Guide &amp; Official Support</p>
+            <h1 class="header-main-title">使い方・行動を起こす</h1>
+            <p class="header-desc">自分の1日を管理しながら、世界の子どもたちが置かれた現実を知り、実際の支援につなげるガイドです。</p>
+        </div>
+
+        <h2 class="section-headline">4ステップでわかる！使い方ガイド</h2>
+        <p class="section-subheadline">初めて使う方は、以下の順番で操作してみてください</p>
+
+        <div class="main-card">
+            <div class="guide-step-card">
+                <div class="guide-step-num">1</div>
+                <div>
+                    <h3 class="card-main-title" style="font-size:1rem;">自分の1日の予定を入力する</h3>
+                    <p class="card-main-subtitle">「比較」または「予定管理」タブの緑色のボタンから、あなたの睡眠・学校・部活・自由時間を登録します。日々の生活バランス自己診断にも使えます。</p>
+                </div>
+            </div>
+
+            <div class="guide-step-card">
+                <div class="guide-step-num">2</div>
+                <div>
+                    <h3 class="card-main-title" style="font-size:1rem;">5つの児童労働事例と並べて比べる</h3>
+                    <p class="card-main-subtitle">「比較」タブ上部のボタンで「カカオ農園」「おもちゃ工場」「鉱山」「縫製工場」「レンガ工場」を切り替えます。あなたが学ぶ時間に、真っ赤な労働時間が続く現実を体感できます。</p>
+                </div>
+            </div>
+
+            <div class="guide-step-card">
+                <div class="guide-step-num">3</div>
+                <div>
+                    <h3 class="card-main-title" style="font-size:1rem;">毎日クイズ＆写真アクションでポイントを貯める</h3>
+                    <p class="card-main-subtitle">毎日挑戦できる4択クイズ（1問+5pt・1日最大10pt）や、「アクション」タブからフェアトレード商品の写真（+100pt）・寄付スクショ（100円＝100pt）を登録してランクアップできます。</p>
+                </div>
+            </div>
+
+            <div class="guide-step-card">
+                <div class="guide-step-num">4</div>
+                <div>
+                    <h3 class="card-main-title" style="font-size:1rem;">UNICEF公式ページで詳しく知る・寄付する</h3>
+                    <p class="card-main-subtitle">下のボタンから日本ユニセフ協会（UNICEF）の公式ページへ移動し、児童労働の現状を調べたり募金に参加したりできます。</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-headline">知る・支援する（公式ページ）</h2>
+        <p class="section-subheadline">タップすると外部ブラウザで日本ユニセフ協会の公式ページが開きます</p>
+        <div class="action-button-row" style="flex-direction: column;">
+            <a href="https://unicef.or.jp" target="_blank" rel="noopener noreferrer" class="adalo-btn adalo-btn-unicef" style="width:100%;">🌐 日本ユニセフ協会（UNICEF）児童労働・寄付ページへ ↗</a>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         モーダル①：あなたの予定追加モーダル
+         ========================================== -->
+    <div class="adalo-modal" id="add-modal">
+        <div class="modal-body">
+            <h2 class="modal-headline">あなたの予定を追加</h2>
+            <p class="modal-subheadline">左側のタイムラインに表示する予定を入力してください</p>
+
+            <div class="input-group">
+                <label>内容・タイトル</label>
+                <input type="text" class="adalo-input" id="input-title" placeholder="例：学校の授業、部活、自由時間">
+            </div>
+
+            <div class="input-group">
+                <label>カテゴリー</label>
+                <select class="adalo-input" id="input-category">
+                    <option value="study">勉強</option>
+                    <option value="club">部活・運動</option>
+                    <option value="sleep">睡眠</option>
+                    <option value="work">労働・仕事</option>
+                    <option value="free">自由・趣味</option>
+                    <option value="meal">食事・生活</option>
+                    <option value="other">移動・その他</option>
+                </select>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <div class="input-group" style="flex:1;">
+                    <label>開始時間 (0〜24)</label>
+                    <input type="number" step="0.5" min="0" max="23.5" class="adalo-input" id="input-start" value="9">
+                </div>
+                <div class="input-group" style="flex:1;">
+                    <label>終了時間 (0.5〜24)</label>
+                    <input type="number" step="0.5" min="0.5" max="24" class="adalo-input" id="input-end" value="11">
+                </div>
+            </div>
+
+            <div class="modal-footer-btns">
+                <button class="btn-modal-close" onclick="closeAddModal()">閉じる</button>
+                <button class="btn-modal-save" onclick="saveScheduleItem()">保存する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         モーダル②：写真添付でアクションポイント獲得モーダル
+         ========================================== -->
+    <div class="adalo-modal" id="action-photo-modal">
+        <div class="modal-body">
+            <h2 class="modal-headline" id="action-modal-title">🍫 フェアトレード購入を記録</h2>
+            <p class="modal-subheadline" id="action-modal-desc">店名などの入力は不要です！購入した商品やマークの写真を選ぶだけで +100pt 貯まります。</p>
+
+            <div class="input-group" id="donate-amount-group" style="display:none;">
+                <label>寄付した金額（円）※100円＝100pt換算</label>
+                <input type="number" step="100" min="100" class="adalo-input" id="input-donate-yen" value="500" placeholder="例：500">
+            </div>
+
+            <div class="input-group">
+                <label>証拠の写真を1枚選択（必須）</label>
+                <input type="file" accept="image/*" class="adalo-input" id="input-action-photo" onchange="previewActionPhoto(event)" style="padding:8px;">
+            </div>
+
+            <div id="photo-preview-box" style="display:none; margin-bottom:14px; text-align:center;">
+                <img id="photo-preview-img" src="" alt="プレビュー" style="max-width:100%; max-height:160px; border-radius:12px; border:1px solid #cbd5e1;">
+            </div>
+
+            <div class="modal-footer-btns">
+                <button class="btn-modal-close" onclick="closeActionPhotoModal()">閉じる</button>
+                <button class="btn-modal-save" id="btn-submit-action" onclick="submitActionPhoto()">ポイントを貯める！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         モーダル③：新しい事例（人物・1日の予定）作成モーダル
+         ========================================== -->
+    <div class="adalo-modal" id="new-case-modal">
+        <div class="modal-body">
+            <h2 class="modal-headline">新しい事例を作成</h2>
+            <p class="modal-subheadline">比較対象となる人物・状況と、その人の1日のスケジュールを登録します</p>
+
+            <div class="input-group">
+                <label>ボタン用の短い名前（例：カシューナッツ工場）</label>
+                <input type="text" class="adalo-input" id="case-short-name" placeholder="例：ナッツ加工の子">
+            </div>
+
+            <div class="input-group">
+                <label>見出しタイトル</label>
+                <input type="text" class="adalo-input" id="case-full-title" placeholder="例：カシューナッツ加工工場で働く子ども">
+            </div>
+
+            <div class="input-group">
+                <label>深刻な状況・背景の説明文</label>
+                <input type="text" class="adalo-input" id="case-summary-desc" placeholder="例：殻の有毒な油で指先がただれながら1日12時間作業">
+            </div>
+
+            <div class="input-group">
+                <label>参考にしたサイト・出典名</label>
+                <input type="text" class="adalo-input" id="case-source-text" placeholder="例：日本ユニセフ協会 公式サイト、NGO報告書など">
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:14px;">
+                <p style="font-size:0.78rem; font-weight:800; color:#0f172a; margin:0 0 8px 0;">▼ 1日のスケジュールを追加（複数登録可）</p>
+                <input type="text" class="adalo-input" id="temp-block-title" placeholder="活動内容（例：殻むき作業、睡眠）" style="margin-bottom:8px; padding:8px 10px; font-size:0.82rem;">
+                <div style="display:flex; gap:6px; margin-bottom:8px;">
+                    <select class="adalo-input" id="temp-block-cat" style="flex:1.4; padding:8px; font-size:0.8rem;">
+                        <option value="work">労働・仕事</option>
+                        <option value="sleep">睡眠</option>
+                        <option value="meal">食事・生活</option>
+                        <option value="study">勉強</option>
+                        <option value="free">自由・趣味</option>
+                        <option value="club">部活・運動</option>
+                        <option value="other">移動・その他</option>
+                    </select>
+                    <input type="number" step="0.5" min="0" max="23.5" class="adalo-input" id="temp-block-start" value="6" style="flex:0.8; padding:8px; font-size:0.8rem;" placeholder="開始">
+                    <input type="number" step="0.5" min="0.5" max="24" class="adalo-input" id="temp-block-end" value="18" style="flex:0.8; padding:8px; font-size:0.8rem;" placeholder="終了">
+                </div>
+                <button type="button" class="adalo-btn adalo-btn-secondary" style="width:100%; padding:8px; font-size:0.8rem;" onclick="addTempCaseBlock()">＋ この時間帯をリストに追加</button>
+                <div id="temp-blocks-list" style="margin-top:10px; font-size:0.75rem; color:#475569;"></div>
+            </div>
+
+            <div class="modal-footer-btns" style="margin-top:14px;">
+                <button class="btn-modal-close" onclick="closeNewCaseModal()">閉じる</button>
+                <button class="btn-modal-save" onclick="saveNewCustomCase()">事例を登録する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         下部固定ナビゲーションバー（全5タブ）
+         ========================================== -->
+    <nav class="bottom-nav-bar">
+        <div class="nav-tab active" onclick="switchView('compare', this)">
+            <span class="nav-tab-icon">📊</span>
+            <span>比較</span>
+        </div>
+        <div class="nav-tab" onclick="switchView('action', this)">
+            <span class="nav-tab-icon">🏆</span>
+            <span>アクション</span>
+        </div>
+        <div class="nav-tab" onclick="switchView('schedule', this)">
+            <span class="nav-tab-icon">📝</span>
+            <span>予定管理</span>
+        </div>
+        <div class="nav-tab" onclick="switchView('cases', this)">
+            <span class="nav-tab-icon">🌍</span>
+            <span>事例・出典</span>
+        </div>
+        <div class="nav-tab" onclick="switchView('explain', this)">
+            <span class="nav-tab-icon">📖</span>
+            <span>使い方・支援</span>
+        </div>
+    </nav>
+    <script>
+        /* ==========================================================================
+           1. カテゴリー・ランク・クイズマスターデータ定義
+           ========================================================================== */
+        const CATEGORIES = {
+            study: { label: '勉強', class: 'bg-study', color: '#3b82f6' },
+            club:  { label: '部活・運動', class: 'bg-club', color: '#f97316' },
+            sleep: { label: '睡眠', class: 'bg-sleep', color: '#8b5cf6' },
+            work:  { label: '労働・仕事', class: 'bg-work', color: '#ef4444' },
+            free:  { label: '自由・趣味', class: 'bg-free', color: '#10b981' },
+            meal:  { label: '食事・生活', class: 'bg-meal', color: '#f59e0b' },
+            other: { label: '移動・その他', class: 'bg-other', color: '#94a3b8' }
+        };
+
+        const RANKS = [
+            { min: 0,    max: 100,  title: '🌱 ビギナー' },
+            { min: 100,  max: 300,  title: '🌿 エシカル・サポーター' },
+            { min: 300,  max: 1000, title: '🌍 フェアトレード大使' },
+            { min: 1000, max: 3000, title: '✨ チェンジメーカー' },
+            { min: 3000, max: 999999, title: '👑 レジェンド・ガーディアン' }
+        ];
+
+        const QUIZ_DATA = [
+            {
+                id: 'q1',
+                question: 'Q1. 現在、世界で児童労働に従事している5〜17歳の子どもは約何人いると推計されていますか？（ILO・UNICEF報告）',
+                options: ['約1,600万人', '約5,000万人', '約1億6,000万人', '約5億人'],
+                answerIndex: 2,
+                explanation: '世界の約10人に1人にあたる「約1億6,000万人」の子どもたちが児童労働に従事しており、その約半数が危険で有害な労働を強いられています。'
+            },
+            {
+                id: 'q2',
+                question: 'Q2. 世界の児童労働のうち、最も多くの子どもが働いている産業分野はどれですか？',
+                options: ['IT・サービス業', '農林水産業（カカオ・綿花など）', '自動車製造工場', '観光・ホテル業'],
+                answerIndex: 1,
+                explanation: '全体の約70%（1億1,200万人以上）が農林水産業で働いています。私たちが身近に消費するチョコレートやコーヒー、衣服の原料生産に深く関わっています。'
+            },
+            {
+                id: 'q3',
+                question: 'Q3. 「フェアトレード（公正な貿易）」の最も重要な目的は何ですか？',
+                options: ['商品をできるだけ安く売ること', '生産者に正当な対価を支払い、生活改善と児童労働の防止につなげること', '先進国の企業だけが利益を得ること', '輸入関税をゼロにすること'],
+                answerIndex: 1,
+                explanation: '生産者が正当な収入を得られるようになることで、親が子どもを働かせずに学校へ通わせることができるようになります。'
+            },
+            {
+                id: 'q4',
+                question: 'Q4. スマートフォンや電気自動車のバッテリーに使われ、子どもの過酷な手掘り採掘が問題となっている鉱物はどれですか？',
+                options: ['コバルト', '石炭', '岩塩', '石灰石'],
+                answerIndex: 0,
+                explanation: 'コンゴ民主共和国などのコバルト鉱山では、安全装備のない地下坑道で多くの子どもたちが落盤事故や健康被害の危険に晒されながら採掘を行っています。'
+            }
+        ];
+
+        /* あなたの予定（初期サンプルデータ） */
+        const DEFAULT_PLAN = [
+            { id: 1, title: '睡眠', category: 'sleep', start: 0, end: 7, desc: '自宅で安心して眠る時間' },
+            { id: 2, title: '朝食・登校準備', category: 'meal', start: 7, end: 8, desc: '栄養のある朝食をとって登校' },
+            { id: 3, title: '学校の授業（午前）', category: 'study', start: 8.5, end: 12.5, desc: '教室で教科書を使って学ぶ時間' },
+            { id: 4, title: '昼食・休み時間', category: 'meal', start: 12.5, end: 13.5, desc: '友達と昼食を食べて談笑' },
+            { id: 5, title: '学校の授業（午後）', category: 'study', start: 13.5, end: 15.5, desc: '午後の授業' },
+            { id: 6, title: '部活動・スポーツ', category: 'club', start: 16, end: 18, desc: '好きなスポーツや文化活動に打ち込む時間' },
+            { id: 7, title: '夕食・入浴', category: 'meal', start: 18.5, end: 20, desc: '家族と温かい夕食をとる' },
+            { id: 8, title: '宿題・スマホ・自由', category: 'free', start: 20, end: 23, desc: '自分の趣味やSNS、翌日の準備' },
+            { id: 9, title: '就寝', category: 'sleep', start: 23, end: 24, desc: '就寝' }
+        ];
+
+        /* ==========================================================================
+           2. 発展途上国の児童労働データ（全5事例・出典明記・固定データ）
+           ========================================================================== */
+        const FIXED_CASES = {
+            cacao: {
+                key: 'cacao',
+                icon: '🍫',
+                name: 'カカオ農園の子',
+                fullTitle: 'カカオ農園で働く子ども（西アフリカ・コートジボワール等）',
+                severityAlert: '【深刻な実態】1日11時間の危険労働・勉強時間ゼロ。鋭利なナタでの大怪我や、防護服なしの農薬散布による中毒・発育障害のリスクに晒されながら、私たちが食べるチョコレートの原料を作っています。',
+                sourceName: '国際労働機関（ILO）・日本ユニセフ協会（UNICEF）および国際NGO（NORC等）の西アフリカカカオ産業児童労働調査報告をもとに1日のタイムラインを再構成',
+                summaryDesc: '早朝から危険なナタ（山刀）を使った収穫や、20〜30kgの重いカカオ豆の袋の運搬、防護服なしの農薬散布に従事。自分の名前すら書けないまま大人になる子どもが多くいます。',
+                isLocked: true,
+                schedule: [
+                    { title: '睡眠（土間や簡素な小屋）', category: 'sleep', start: 0, end: 5, desc: '蚊や害虫が飛び交う小屋の土間での短い睡眠。マラリア感染の危険と隣り合わせです。' },
+                    { title: '農園への徒歩移動（約1時間）', category: 'other', start: 5, end: 6, desc: '靴も履けず素足やボロボロのサンダルで、ジャングルの中の農園まで長距離を歩きます。' },
+                    { title: 'カカオの実の収穫（危険なナタ作業）', category: 'work', start: 6, end: 12, desc: '自分の背丈ほどある鋭利なナタ（山刀）を振り回し、高い枝の実を切り落とします。手足を深く切る大怪我や指の切断事故が後を絶ちません。' },
+                    { title: 'わずかな昼食（イモやトウモロコシ）', category: 'meal', start: 12, end: 12.5, desc: '木陰で30分だけ休憩し、栄養の乏しいイモやトウモロコシをわずかに口にします。' },
+                    { title: '重いカカオ袋の運搬・農薬散布', category: 'work', start: 12.5, end: 17.5, desc: '成長期の骨が歪むほどの重いカカオ豆の袋（20〜30kg）を頭に乗せて運び、マスクも手袋もなく有毒な農薬を散布します。' },
+                    { title: '帰宅・水汲み・薪集め労働', category: 'other', start: 17.5, end: 19.5, desc: '農園から戻った後も休む間はなく、数キロ先の井戸からの水汲みや薪集めなどの家事労働が続きます。' },
+                    { title: '夕食・就寝準備', category: 'meal', start: 19.5, end: 21, desc: '学校に行く時間はおろか、友達と遊ぶ時間も1分もなく、泥だらけのまま疲労困憊で眠りにつきます。' },
+                    { title: '睡眠', category: 'sleep', start: 21, end: 24, desc: '翌朝も5時から全く同じ重労働が待っています。' }
+                ]
+            },
+            toy: {
+                key: 'toy',
+                icon: '🧸',
+                name: 'おもちゃ工場の子',
+                fullTitle: 'おもちゃ工場で働く子ども（アジア等の下請け工場）',
+                severityAlert: '【深刻な実態】1日15時間の閉鎖空間労働・自由時間ゼロ。換気のない密室で有毒なシンナーや塗料を吸い続け、慢性的な頭痛・視力低下・呼吸器障害に苦しみながら、先進国向けのおもちゃを組み立てています。',
+                sourceName: '日本ユニセフ協会（UNICEF）・国際労働機関（ILO）およびチャイナ・レイバー・ウォッチ（CLW）等の工場児童労働調査報告をもとに1日のタイムラインを再構成',
+                summaryDesc: '窓のない狭い作業場で、1日14〜15時間にわたりプラスチック部品の組み立てや塗装を続けます。トイレ休憩さえ制限され、教育を受ける権利を完全に奪われています。',
+                isLocked: true,
+                schedule: [
+                    { title: '睡眠（作業場の隅・雑魚寝）', category: 'sleep', start: 0, end: 6, desc: 'エアコンもない蒸し暑い寮や作業場の床で、他の子どもたちとすし詰め状態で雑魚寝をします。' },
+                    { title: '朝食・作業開始準備', category: 'meal', start: 6, end: 6.5, desc: 'わずかなパンやおかゆを数分で飲み込み、監督者の怒号とともに作業台につきます。' },
+                    { title: 'プラスチック部品の高速組み立て', category: 'work', start: 6.5, end: 12.5, desc: '先進国の子どもたちが笑顔で遊ぶおもちゃの細かい部品を、厳しいノルマに追われながら指先を痛めて組み立て続けます。' },
+                    { title: '昼食・トイレ休憩（30分のみ）', category: 'meal', start: 12.5, end: 13, desc: '休憩はわずか30分。作業が遅れたりミスをしたりすると、わずかな賃金から罰金を差し引かれます。' },
+                    { title: '有毒シンナー・塗料での色塗り作業', category: 'work', start: 13, end: 19, desc: '換気設備のない密室で有機溶剤（シンナー）や塗料を使い続け、吐き気やめまい、皮膚のただれに苦しみます。' },
+                    { title: '夕食', category: 'meal', start: 19, end: 19.5, desc: '工場内の食堂で粗末な食事を急いでとります。' },
+                    { title: '深夜までの残業（梱包・検品）', category: 'work', start: 19.5, end: 22.5, desc: 'クリスマスや年末商戦期には深夜まで残業が強制されます。自分が遊ぶためのおもちゃに触れることは許されません。' },
+                    { title: '睡眠', category: 'sleep', start: 22.5, end: 24, desc: '1日15時間の過酷な労働を終え、泥のように眠りにつきます。' }
+                ]
+            },
+            mine: {
+                key: 'mine',
+                icon: '⛏️',
+                name: '鉱山で働く子',
+                fullTitle: 'コバルト鉱山で働く子ども（コンゴ民主共和国等）',
+                severityAlert: '【深刻な実態】1日11時間の命がけの地下採掘・教育ゼロ。落盤事故による生き埋めや、重金属・粉塵による深刻な肺疾患・先天性障害のリスクを抱えながら、スマホやEV電池の原料を素手で掘っています。',
+                sourceName: '日本ユニセフ協会（UNICEF）・アムネスティ・インターナショナル「This is what we die for（私たちが死ぬ理由）」報告書をもとに1日のタイムラインを再構成',
+                summaryDesc: '私たちが毎日使うスマートフォンや電気自動車のバッテリーに使われる希少鉱物を、ヘルメットもマスクもない状態で地下坑道に潜って手掘りしています。',
+                isLocked: true,
+                schedule: [
+                    { title: '睡眠', category: 'sleep', start: 0, end: 5.5, desc: '泥と鉱石の粉塵にまみれたまま、短い睡眠をとります。' },
+                    { title: '鉱山への徒歩移動・点呼', category: 'other', start: 5.5, end: 6.5, desc: 'スマホやPCの電池に不可欠なコバルトを採掘するため、崩落の危険がある採掘場へ向かいます。' },
+                    { title: '素手・ノミでの地下トンネル掘削', category: 'work', start: 6.5, end: 12.5, desc: 'ヘルメットも安全靴もなく、大人が入れない狭い地下坑道に潜り込んで鉱石を掘り出します。毎年多くの子どもが落盤事故で命を落としています。' },
+                    { title: '給水・わずかな休憩', category: 'meal', start: 12.5, end: 13, desc: '昼食を抜くことも珍しくなく、鉱山の汚れた水で喉を潤すだけです。' },
+                    { title: '川での鉱石洗浄・重い袋の運搬', category: 'work', start: 13, end: 18, desc: '有害な重金属が溶け出した川の水に素足で浸かりながら鉱石を洗い、40kg近い袋を買い取り業者まで運びます。' },
+                    { title: '賃金受け取り・帰宅', category: 'other', start: 18, end: 19.5, desc: '1日中命を削って働いても、手に入る賃金はわずか1〜2ドル（数百円）程度で、その日の食費に消えます。' },
+                    { title: '夕食・身体の洗浄', category: 'meal', start: 19.5, end: 21, desc: '有毒な粉塵を毎日吸い込み続けるため、10代で深刻な肺の病気や皮膚病を発症する子どもが後を絶ちません。' },
+                    { title: '睡眠', category: 'sleep', start: 21, end: 24, desc: '就寝。明日も生きて坑道から出られる保証はありません。' }
+                ]
+            },
+            garment: {
+                key: 'garment',
+                icon: '👕',
+                name: '縫製工場の子',
+                fullTitle: '縫製・ファストファッション工場で働く子ども（バングラデシュ等）',
+                severityAlert: '【深刻な実態】1日13時間の過密ミシン作業・勉強時間ゼロ。綿埃（わたぼこり）が舞う高温多湿の工場で、指をミシン針で貫通する事故や、非常口が施錠された工場での火災リスクに晒されながら安い服を作っています。',
+                sourceName: '国際労働機関（ILO）・国際NGO（Human Rights Watch等）のアパレル産業児童労働調査報告をもとに1日のタイムラインを再構成',
+                summaryDesc: '先進国で安価に販売されるTシャツやジーンズを縫製する下請け工場で、早朝から夜遅くまで休む間もなくミシンを踏み続けています。',
+                isLocked: true,
+                schedule: [
+                    { title: '睡眠（スラムの集合住宅）', category: 'sleep', start: 0, end: 5.5, desc: '家族全員が1部屋で暮らすトタン屋根の部屋での睡眠。雨季には浸水することもあります。' },
+                    { title: '朝食・工場への徒歩通勤', category: 'meal', start: 5.5, end: 6.5, desc: 'わずかなお茶とパンを口にし、夜明けとともに工場へ向かいます。' },
+                    { title: 'ミシン縫製・糸切り作業（午前）', category: 'work', start: 6.5, end: 13, desc: '1時間あたり何十枚ものノルマを課せられ、トイレに行く時間も惜しんでミシンを踏み続けます。綿埃を吸い込み喘息を患う子どもが多くいます。' },
+                    { title: '昼食休憩（30分）', category: 'meal', start: 13, end: 13.5, desc: '工場の床に座り込み、持参したわずかな豆カレーとご飯を急いで食べます。' },
+                    { title: 'ボタン付け・検品・アイロン掛け', category: 'work', start: 13.5, end: 20, desc: '高温の蒸気アイロンによる火傷や、化学染料による手荒れに耐えながら、出荷期限に追われて働き続けます。' },
+                    { title: '帰宅・夕食・家事手伝い', category: 'meal', start: 20, end: 22, desc: '帰宅後も妹や弟の世話をし、文字の読み書きを学ぶ機会は一切ありません。' },
+                    { title: '睡眠', category: 'sleep', start: 22, end: 24, desc: '疲労で倒れ込むように眠りにつきます。' }
+                ]
+            },
+            brick: {
+                key: 'brick',
+                icon: '🧱',
+                name: 'レンガ工場の子',
+                fullTitle: 'レンガ窯工場で働く子ども（南アジア等・債務労働）',
+                severityAlert: '【深刻な実態】1日12時間の灼熱・重筋労働。親の借金返済（債務労働）のため逃げられず、40℃を超える炎天下と窯の熱気の中で、1枚数キロの泥レンガを何百枚も頭に乗せて運び続けています。',
+                sourceName: '日本ユニセフ協会（UNICEF）・国際労働機関（ILO）南アジアレンガ産業児童労働報告書をもとに1日のタイムラインを再構成',
+                summaryDesc: '親が借りたわずかなお金の返済のために家族ごと拘束され、灼熱の太陽の下で泥をこねてレンガを成形・運搬する過酷な肉体労働に従事しています。',
+                isLocked: true,
+                schedule: [
+                    { title: '睡眠（工場敷地内の仮設小屋）', category: 'sleep', start: 0, end: 4.5, desc: 'レンガを積み上げただけの壁にシートを被せた小屋で眠ります。真夏でも気温が下がりません。' },
+                    { title: '起床・泥こね準備', category: 'other', start: 4.5, end: 5, desc: '日中の気温が45℃近くまで上がる前に作業を始めるため、夜明け前から起き出します。' },
+                    { title: '泥の採掘・型枠でのレンガ成形', category: 'work', start: 5, end: 11.5, desc: '素足で泥と水と灰を踏み固め、重い木枠に詰めて何百個もの生レンガを作り続けます。' },
+                    { title: '昼食・日陰での休息', category: 'meal', start: 11.5, end: 13, desc: '太陽が最も高く危険な時間帯だけ、わずかな水とチャパティ（薄いパン）で凌ぎます。' },
+                    { title: '焼き上がったレンガの頭上運搬', category: 'work', start: 13, end: 18.5, desc: '窯で焼き上がった熱いレンガを10枚以上（約20〜25kg）頭に乗せ、トラックまで何十往復も運びます。首や背骨の変形が深刻です。' },
+                    { title: '夕食・水浴び', category: 'meal', start: 18.5, end: 20.5, desc: '全身にこびりついた赤土と煤（すす）を洗い流し、わずかな食事をとります。' },
+                    { title: '睡眠', category: 'sleep', start: 20.5, end: 24, desc: '就寝。借金が終わらない限り、学校に通う日は来ません。' }
+                ]
+            }
+        };
+
+        /* ==========================================================================
+           3. アプリ状態管理（LocalStorage保存・読み込み）
+           ========================================================================== */
+        let userPlanData = JSON.parse(localStorage.getItem('timeMirrorUserPlan')) || JSON.parse(JSON.stringify(DEFAULT_PLAN));
+        let customCasesData = JSON.parse(localStorage.getItem('timeMirrorCustomCases')) || {};
+        let userActionState = JSON.parse(localStorage.getItem('timeMirrorActionState')) || {
+            points: 0,
+            ftCount: 0,
+            donateYen: 0,
+            solvedQuizzes: [],
+            lastQuizDate: '',
+            logs: []
+        };
+
+        let currentCaseKey = 'cacao';
+        let tempNewCaseBlocks = [];
+        let currentActionMode = 'fairtrade';
+        let selectedPhotoDataUrl = '';
+
+        function getAllCases() {
+            return { ...FIXED_CASES, ...customCasesData };
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('timeMirrorUserPlan', JSON.stringify(userPlanData));
+            localStorage.setItem('timeMirrorCustomCases', JSON.stringify(customCasesData));
+            localStorage.setItem('timeMirrorActionState', JSON.stringify(userActionState));
+        }
+
+        function formatTime(val) {
+            const h = Math.floor(val);
+            const m = (val % 1) === 0.5 ? '30' : '00';
+            return `${String(h).padStart(2, '0')}:${m}`;
+        }
+
+        /* ==========================================================================
+           4. タイムライン軸・事例切り替え・深刻さバナー描画
+           ========================================================================== */
+        function initGridAndAxis() {
+            const axisEl = document.getElementById('time-axis-labels');
+            const bgEl = document.getElementById('grid-bg-lines');
+            axisEl.innerHTML = '';
+            bgEl.innerHTML = '';
+
+            for (let h = 0; h <= 24; h += 3) {
+                const span = document.createElement('span');
+                span.textContent = `${String(h).padStart(2, '0')}:00`;
+                axisEl.appendChild(span);
+            }
+            for (let i = 0; i < 24; i++) {
+                const row = document.createElement('div');
+                row.className = 'grid-row';
+                bgEl.appendChild(row);
+            }
+        }
+
+        function renderCaseButtonsAndList() {
+            const allCases = getAllCases();
+            const btnContainer = document.getElementById('case-selector-buttons');
+            const listContainer = document.getElementById('cases-list-container');
+            btnContainer.innerHTML = '';
+            listContainer.innerHTML = '';
+
+            Object.keys(allCases).forEach(key => {
+                const c = allCases[key];
+                const isSelected = (key === currentCaseKey);
+
+                const btn = document.createElement('button');
+                btn.className = isSelected ? 'adalo-btn' : 'adalo-btn adalo-btn-secondary';
+                btn.style.padding = '8px 14px';
+                btn.style.fontSize = '0.76rem';
+                btn.textContent = `${c.icon} ${c.name}`;
+                btn.onclick = () => selectActualCase(key);
+                btnContainer.appendChild(btn);
+
+                const card = document.createElement('div');
+                card.className = 'main-card';
+                const deleteBtnHtml = c.isLocked
+                    ? ''
+                    : `<button class="btn-delete-mini" style="margin-top:10px; width:100%;" onclick="deleteCustomCase('${key}')">🗑️ この自作事例を削除</button>`;
+
+                card.innerHTML = `
+                    <h3 class="card-main-title">${c.icon} ${c.fullTitle}</h3>
+                    <p class="card-main-subtitle" style="margin-bottom:10px; color:#334155;">${c.summaryDesc}</p>
+                    <div class="source-citation-box" style="margin-bottom:14px; background:#f8fafc; border-color:#cbd5e1;">
+                        <strong>📚 データ出典・根拠：</strong><br>${c.sourceName || 'ユーザーによる調査・登録データ'}
+                    </div>
+                    <button class="adalo-btn" style="width:100%;" onclick="loadActualCaseAndMove('${key}')">この過酷な1日と比較する</button>
+                    ${deleteBtnHtml}
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function selectActualCase(caseKey) {
+            const allCases = getAllCases();
+            if (!allCases[caseKey]) caseKey = 'cacao';
+            currentCaseKey = caseKey;
+            const caseObj = allCases[caseKey];
+
+            const lockText = caseObj.isLocked ? '変更不可' : '自作事例';
+            document.getElementById('right-col-label').textContent = caseObj.name;
+            document.getElementById('compare-card-subtitle').textContent = `左：あなたの予定 ／ 右：${caseObj.fullTitle}（${lockText}）`;
+            document.getElementById('list-actual-heading').textContent = `選択中の事例：${caseObj.fullTitle}（${lockText}）`;
+
+            const workHours = caseObj.schedule.filter(i => i.category === 'work').reduce((s, i) => s + (i.end - i.start), 0);
+            const studyHours = caseObj.schedule.filter(i => i.category === 'study').reduce((s, i) => s + (i.end - i.start), 0);
+            document.getElementById('reality-alert-title').textContent = `⚠️ 深刻な現実：1日の労働 ${workHours}時間 ／ 勉強 ${studyHours}時間`;
+            document.getElementById('reality-alert-desc').textContent = caseObj.severityAlert || caseObj.summaryDesc;
+            document.getElementById('reality-source-box').innerHTML = `<strong>📚 出典・参考資料：</strong>${caseObj.sourceName || 'ユーザー調査データ'}`;
+
+            renderCaseButtonsAndList();
+            renderTimeline();
+            renderManageLists();
+            renderSummary();
+        }
+        /* ==========================================================================
+           5. タイムラインブロック描画・詳細表示・リスト管理
+           ========================================================================== */
+        function renderTimeline() {
+            const railPlan = document.getElementById('rail-plan');
+            const railActual = document.getElementById('rail-actual');
+            railPlan.innerHTML = '';
+            railActual.innerHTML = '';
+
+            userPlanData.forEach(item => {
+                const cat = CATEGORIES[item.category] || CATEGORIES.other;
+                const topPx = (item.start / 24) * 480;
+                const heightPx = Math.max(((item.end - item.start) / 24) * 480, 14);
+
+                const slice = document.createElement('div');
+                slice.className = `schedule-slice ${cat.class}`;
+                slice.style.top = `${topPx}px`;
+                slice.style.height = `${heightPx}px`;
+
+                slice.innerHTML = `<span class="slice-text">${item.title}</span>`;
+                slice.onclick = () => showDetail(item, 'あなたの予定', cat);
+                railPlan.appendChild(slice);
+            });
+
+            const currentCase = getAllCases()[currentCaseKey];
+            currentCase.schedule.forEach(item => {
+                const cat = CATEGORIES[item.category] || CATEGORIES.other;
+                const topPx = (item.start / 24) * 480;
+                const heightPx = Math.max(((item.end - item.start) / 24) * 480, 14);
+
+                const slice = document.createElement('div');
+                slice.className = `schedule-slice ${cat.class}`;
+                slice.style.top = `${topPx}px`;
+                slice.style.height = `${heightPx}px`;
+
+                slice.innerHTML = `<span class="slice-text">${item.title}</span>`;
+                slice.onclick = () => showDetail(item, currentCase.name, cat);
+                railActual.appendChild(slice);
+            });
+        }
+
+        function showDetail(item, typeLabel, cat) {
+            const card = document.getElementById('detail-popup-card');
+            const titleEl = document.getElementById('detail-title');
+            const textEl = document.getElementById('detail-text');
+            const duration = item.end - item.start;
+
+            card.style.borderLeftColor = cat.color;
+            titleEl.textContent = `【${typeLabel}】${item.title}（${formatTime(item.start)}〜${formatTime(item.end)} / ${duration}時間）`;
+            textEl.textContent = item.desc ? item.desc : `カテゴリー：${cat.label}（所要時間：${duration}時間）`;
+        }
+
+        function renderManageLists() {
+            const planContainer = document.getElementById('list-plan-container');
+            planContainer.innerHTML = '';
+            const sortedPlan = [...userPlanData].sort((a, b) => a.start - b.start);
+
+            if (sortedPlan.length === 0) {
+                planContainer.innerHTML = '<p style="color:#94a3b8; font-size:0.82rem; padding:8px;">登録された予定がありません</p>';
+            } else {
+                sortedPlan.forEach(item => {
+                    const cat = CATEGORIES[item.category] || CATEGORIES.other;
+                    const card = document.createElement('div');
+                    card.className = 'list-item-card';
+                    card.innerHTML = `
+                        <div class="list-item-left">
+                            <span class="cat-pill ${cat.class}">${cat.label}</span>
+                            <div>
+                                <div style="font-weight:800; font-size:0.9rem; color:#0f172a;">${item.title}</div>
+                                <div style="font-size:0.75rem; color:#64748b; font-weight:600;">${formatTime(item.start)} 〜 ${formatTime(item.end)}（${item.end - item.start}h）</div>
+                            </div>
+                        </div>
+                        <button class="btn-delete-mini" onclick="deletePlanItem(${item.id})">削除</button>
+                    `;
+                    planContainer.appendChild(card);
+                });
+            }
+
+            const actualContainer = document.getElementById('list-actual-container');
+            actualContainer.innerHTML = '';
+            const currentCase = getAllCases()[currentCaseKey];
+            const badgeLabel = currentCase.isLocked ? '🔒 固定' : '✏️ 自作';
+
+            currentCase.schedule.forEach(item => {
+                const cat = CATEGORIES[item.category] || CATEGORIES.other;
+                const card = document.createElement('div');
+                card.className = 'list-item-card';
+                card.style.backgroundColor = '#f8fafc';
+                card.innerHTML = `
+                    <div class="list-item-left">
+                        <span class="cat-pill ${cat.class}">${cat.label}</span>
+                        <div>
+                            <div style="font-weight:800; font-size:0.9rem; color:#0f172a;">${item.title}</div>
+                            <div style="font-size:0.75rem; color:#64748b; font-weight:600;">${formatTime(item.start)} 〜 ${formatTime(item.end)}（${item.end - item.start}h）</div>
+                        </div>
+                    </div>
+                    <span style="font-size:0.72rem; font-weight:800; color:#64748b; padding:6px 10px; background:#e2e8f0; border-radius:8px;">${badgeLabel}</span>
+                `;
+                actualContainer.appendChild(card);
+            });
+        }
+        /* ==========================================================================
+           6. 横棒グラフ比較＆あなたの1日バランス自己診断・4択クイズ描画
+           ========================================================================== */
+        function renderSummary() {
+            const area = document.getElementById('summary-content-area');
+            const diagArea = document.getElementById('self-diagnosis-area');
+            const caseObj = getAllCases()[currentCaseKey];
+
+            const mySleep = userPlanData.filter(i => i.category === 'sleep').reduce((s, i) => s + (i.end - i.start), 0);
+            const myStudy = userPlanData.filter(i => i.category === 'study').reduce((s, i) => s + (i.end - i.start), 0);
+            const myFree  = userPlanData.filter(i => i.category === 'free').reduce((s, i) => s + (i.end - i.start), 0);
+            const totalAssigned = userPlanData.reduce((s, i) => s + (i.end - i.start), 0);
+
+            let diagTitle = '🌟 あなたの1日バランス診断：良好な生活リズムです';
+            let diagMsg = `睡眠 ${mySleep}時間・勉強 ${myStudy}時間・自由時間 ${myFree}時間が確保されています（登録合計 ${totalAssigned}時間）。`;
+            if (mySleep < 6) {
+                diagTitle = '💤 睡眠不足アラート：睡眠時間が少なめです';
+                diagMsg = `現在の睡眠時間は ${mySleep}時間です。健康と学習効率のために7時間以上の睡眠確保を意識してみましょう。`;
+            } else if (myStudy === 0) {
+                diagTitle = '📚 学習時間チェック：勉強の予定が未登録です';
+                diagMsg = `勉強時間が0時間になっています。世界の児童労働の子どもたちが「喉から手が出るほど欲しいと願う学びの時間」を、ぜひ1日の予定に組み込んでみましょう。`;
+            }
+
+            diagArea.innerHTML = `
+                <div class="self-check-card">
+                    <p class="self-check-title">${diagTitle}</p>
+                    <p class="self-check-msg">${diagMsg}</p>
+                </div>
+            `;
+
+            let html = `<p style="font-size:0.82rem; font-weight:800; color:#0f172a; margin:0 0 16px 0;">比較対象：${caseObj.fullTitle}</p>`;
+
+            Object.keys(CATEGORIES).forEach(key => {
+                const cat = CATEGORIES[key];
+                const planSum = userPlanData.filter(i => i.category === key).reduce((s, i) => s + (i.end - i.start), 0);
+                const actualSum = caseObj.schedule.filter(i => i.category === key).reduce((s, i) => s + (i.end - i.start), 0);
+
+                const planPct = Math.min((planSum / 16) * 100, 100);
+                const actualPct = Math.min((actualSum / 16) * 100, 100);
+                const actualBarColor = (key === 'work') ? '#dc2626' : cat.color;
+
+                html += `
+                    <div class="bar-chart-row">
+                        <div class="bar-chart-header">
+                            <span class="cat-pill ${cat.class}">${cat.label}</span>
+                            <span style="font-size:0.72rem; font-weight:700; color:#64748b;">差：${(planSum - actualSum) >= 0 ? '+' : ''}${planSum - actualSum}時間</span>
+                        </div>
+                        <div class="bar-track-group">
+                            <div class="bar-item-line">
+                                <span class="bar-who-label">あなた</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width:${planPct}%; background-color:${cat.color};"></div>
+                                </div>
+                                <span class="bar-val-text">${planSum}h</span>
+                            </div>
+                            <div class="bar-item-line">
+                                <span class="bar-who-label" style="color:${key === 'work' ? '#dc2626' : '#475569'};">対象事例</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width:${actualPct}%; background-color:${actualBarColor}; opacity:0.85;"></div>
+                                </div>
+                                <span class="bar-val-text" style="color:${key === 'work' ? '#dc2626' : '#0f172a'};">${actualSum}h</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            area.innerHTML = html;
+        }
+
+        function getTodayDateKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+        }
+
+        function checkDailyQuizReset() {
+            const todayKey = getTodayDateKey();
+            if (userActionState.lastQuizDate !== todayKey) {
+                userActionState.solvedQuizzes = [];
+                userActionState.lastQuizDate = todayKey;
+                saveToStorage();
+            }
+        }
+
+        function renderQuizList() {
+            checkDailyQuizReset();
+            const container = document.getElementById('quiz-container-area');
+            container.innerHTML = '';
+
+            const dailyEarnedPts = Math.min(userActionState.solvedQuizzes.length * 5, 10);
+            const isDailyMaxReached = dailyEarnedPts >= 10;
+
+            const statusBanner = document.createElement('div');
+            statusBanner.className = 'main-card';
+            statusBanner.style.background = isDailyMaxReached ? '#f0fdf4' : '#fffbeb';
+            statusBanner.style.borderColor = isDailyMaxReached ? '#86efac' : '#fde68a';
+            statusBanner.style.padding = '14px 16px';
+            statusBanner.innerHTML = `
+                <div style="font-size:0.86rem; font-weight:900; color:${isDailyMaxReached ? '#166534' : '#92400e'};">
+                    ${isDailyMaxReached ? '🎉 本日のクイズポイント上限（10 / 10pt）達成！' : `🔥 本日のクイズ獲得ポイント：${dailyEarnedPts} / 10pt（あと${2 - userActionState.solvedQuizzes.length}問で上限）`}
+                </div>
+                <div style="font-size:0.74rem; color:#475569; margin-top:4px; font-weight:600;">
+                    ${isDailyMaxReached ? '残りの問題も練習として解くことができます。明日0時にポイント枠がリセットされます！' : '1問正解ごとに +5pt 貯まります（1日最大10ptまで獲得可能）。'}
+                </div>
+            `;
+            container.appendChild(statusBanner);
+
+            QUIZ_DATA.forEach(q => {
+                const isSolved = userActionState.solvedQuizzes.includes(q.id);
+                const card = document.createElement('div');
+                card.className = 'main-card';
+
+                let optionsHtml = q.options.map((opt, idx) => {
+                    let btnClass = 'quiz-option-btn';
+                    if (isSolved && idx === q.answerIndex) btnClass += ' correct-ans';
+                    return `<button class="${btnClass}" onclick="answerQuiz('${q.id}', ${idx}, this)">${opt}</button>`;
+                }).join('');
+
+                let statusBadge = '';
+                if (isSolved) {
+                    statusBadge = `<span style="display:inline-block; background:#dcfce7; color:#166534; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:12px; margin-bottom:8px;">✅ 本日クリア済み</span>`;
+                } else if (isDailyMaxReached) {
+                    statusBadge = `<span style="display:inline-block; background:#e2e8f0; color:#475569; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:12px; margin-bottom:8px;">📖 練習問題（本日のポイント上限達成済み）</span>`;
+                } else {
+                    statusBadge = `<span style="display:inline-block; background:#fef3c7; color:#92400e; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:12px; margin-bottom:8px;">🏆 正解で +5pt</span>`;
+                }
+
+                card.innerHTML = `
+                    ${statusBadge}
+                    <h3 class="card-main-title" style="font-size:0.98rem; line-height:1.45; margin-bottom:12px;">${q.question}</h3>
+                    <div>${optionsHtml}</div>
+                    <div id="quiz-exp-${q.id}" style="display:${isSolved ? 'block' : 'none'}; margin-top:10px; padding:10px 12px; background:#f0fdf4; border-radius:10px; font-size:0.78rem; color:#14532d; line-height:1.5; font-weight:600;">
+                        💡 解説：${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function answerQuiz(quizId, selectedIdx, btnEl) {
+            checkDailyQuizReset();
+            const q = QUIZ_DATA.find(item => item.id === quizId);
+            if (!q) return;
+
+            const expEl = document.getElementById(`quiz-exp-${quizId}`);
+            expEl.style.display = 'block';
+
+            if (selectedIdx === q.answerIndex) {
+                btnEl.classList.add('correct-ans');
+                if (!userActionState.solvedQuizzes.includes(quizId)) {
+                    const alreadyEarned = userActionState.solvedQuizzes.length * 5;
+                    userActionState.solvedQuizzes.push(quizId);
+                    saveToStorage();
+                    if (alreadyEarned < 10) {
+                        awardPointsWithAnimation(5, '🎓 デイリークイズ正解');
+                    }
+                    renderQuizList();
+                }
+            } else {
+                btnEl.classList.add('wrong-ans');
+            }
+        }
+
+        /* ==========================================================================
+           7. アクション・ポイントシステム（写真添付・アニメーション・履歴描画）
+           ========================================================================== */
+        function getCurrentRankInfo(pts) {
+            for (let i = 0; i < RANKS.length; i++) {
+                if (pts < RANKS[i].max) {
+                    return RANKS[i];
+                }
+            }
+            return RANKS[RANKS.length - 1];
+        }
+
+        function renderActionDashboard(animateFromPts = null) {
+            const pts = userActionState.points;
+            const rankInfo = getCurrentRankInfo(pts);
+
+            document.getElementById('hero-rank-badge').textContent = rankInfo.title;
+            document.getElementById('hero-ft-count').textContent = `${userActionState.ftCount} 回`;
+            document.getElementById('hero-donate-yen').textContent = `${userActionState.donateYen.toLocaleString()} 円`;
+            document.getElementById('hero-log-count').textContent = `${userActionState.logs.length} 件`;
+
+            const numEl = document.getElementById('hero-point-num');
+            if (animateFromPts !== null && animateFromPts < pts) {
+                numEl.classList.add('pop-anim');
+                let current = animateFromPts;
+                const step = Math.max(Math.ceil((pts - animateFromPts) / 25), 1);
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= pts) {
+                        current = pts;
+                        clearInterval(timer);
+                        setTimeout(() => numEl.classList.remove('pop-anim'), 300);
+                    }
+                    numEl.innerHTML = `${current.toLocaleString()} <span style="font-size:1.1rem; color:#fde68a;">pt</span>`;
+                }, 25);
+            } else {
+                numEl.innerHTML = `${pts.toLocaleString()} <span style="font-size:1.1rem; color:#fde68a;">pt</span>`;
+            }
+
+            if (rankInfo.max === 999999) {
+                document.getElementById('hero-rank-bar').style.width = '100%';
+                document.getElementById('hero-next-rank-text').textContent = '👑 最高ランクに到達しました！';
+                document.getElementById('hero-rank-pct').textContent = 'MAX';
+            } else {
+                const span = rankInfo.max - rankInfo.min;
+                const progress = pts - rankInfo.min;
+                const pct = Math.min(Math.round((progress / span) * 100), 100);
+                document.getElementById('hero-rank-bar').style.width = `${pct}%`;
+                document.getElementById('hero-next-rank-text').textContent = `次のランクまであと ${(rankInfo.max - pts).toLocaleString()} pt`;
+                document.getElementById('hero-rank-pct').textContent = `${pct}%`;
+            }
+
+            const historyEl = document.getElementById('action-history-list');
+            if (userActionState.logs.length === 0) {
+                historyEl.innerHTML = '<div class="main-card" style="text-align:center; color:#94a3b8; font-size:0.82rem;">まだ写真の記録がありません。<br>上のボタンからフェアトレード購入や寄付の写真を登録してみましょう！</div>';
+                return;
+            }
+
+            historyEl.innerHTML = userActionState.logs.map(log => `
+                <div class="photo-log-card">
+                    <img src="${log.photoUrl}" class="photo-log-thumb" alt="証跡写真">
+                    <div style="flex:1; min-width:0;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-weight:900; font-size:0.88rem; color:#0f172a;">${log.label}</span>
+                            <span style="background:#fef3c7; color:#b45309; font-weight:900; font-size:0.75rem; padding:3px 9px; border-radius:10px;">+${log.earnedPts.toLocaleString()} pt</span>
+                        </div>
+                        <div style="font-size:0.74rem; color:#64748b; font-weight:600;">登録日時：${log.dateStr}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function triggerConfettiEffect() {
+            const colors = ['#fbbf24', '#10b981', '#3b82f6', '#f97316', '#ec4899'];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = `${Math.random() * 0.4}s`;
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2600);
+            }
+        }
+
+        function awardPointsWithAnimation(addedPts, labelText) {
+            const oldPts = userActionState.points;
+            userActionState.points += addedPts;
+            saveToStorage();
+
+            const toast = document.getElementById('pt-toast-banner');
+            toast.textContent = `🎉 ${labelText}：+${addedPts.toLocaleString()} pt 獲得！`;
+            toast.classList.add('show-toast');
+            triggerConfettiEffect();
+
+            setTimeout(() => {
+                toast.classList.remove('show-toast');
+            }, 3000);
+
+            renderActionDashboard(oldPts);
+        }
+
+        function openActionPhotoModal(mode) {
+            currentActionMode = mode;
+            selectedPhotoDataUrl = '';
+            document.getElementById('input-action-photo').value = '';
+            document.getElementById('photo-preview-box').style.display = 'none';
+
+            if (mode === 'fairtrade') {
+                document.getElementById('action-modal-title').textContent = '🍫 フェアトレード商品を購入';
+                document.getElementById('action-modal-desc').textContent = '店名などの入力は不要です！商品や認証マークの写真を1枚選ぶだけで +100pt 貯まります（上限なし）。';
+                document.getElementById('donate-amount-group').style.display = 'none';
+            } else {
+                document.getElementById('action-modal-title').textContent = '🤝 寄付・募金の完了を記録';
+                document.getElementById('action-modal-desc').textContent = '寄付完了画面のスクショを1枚選び、金額を入力してください（100円＝100pt換算で一気に貯まります）。';
+                document.getElementById('donate-amount-group').style.display = 'block';
+                document.getElementById('input-donate-yen').value = '500';
+            }
+            document.getElementById('action-photo-modal').classList.add('modal-open');
+        }
+
+        function closeActionPhotoModal() {
+            document.getElementById('action-photo-modal').classList.remove('modal-open');
+        }
+
+        function previewActionPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 260;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+                    else if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    selectedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('photo-preview-img').src = selectedPhotoDataUrl;
+                    document.getElementById('photo-preview-box').style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitActionPhoto() {
+            if (!selectedPhotoDataUrl) {
+                alert('証拠となる写真（商品写真または寄付完了スクショ）を1枚選択してください。');
+                return;
+            }
+
+            let earnedPts = 100;
+            let logLabel = '🍫 フェアトレード商品購入';
+
+            if (currentActionMode === 'fairtrade') {
+                userActionState.ftCount += 1;
+            } else {
+                const yen = parseInt(document.getElementById('input-donate-yen').value, 10);
+                if (isNaN(yen) || yen < 10) {
+                    alert('寄付金額（円）を正しく入力してください（10円以上）。');
+                    return;
+                }
+                earnedPts = yen;
+                userActionState.donateYen += yen;
+                logLabel = `🤝 寄付・募金（${yen.toLocaleString()}円）`;
+            }
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            userActionState.logs.unshift({
+                id: Date.now(),
+                label: logLabel,
+                earnedPts: earnedPts,
+                photoUrl: selectedPhotoDataUrl,
+                dateStr: dateStr
+            });
+
+            closeActionPhotoModal();
+            awardPointsWithAnimation(earnedPts, logLabel);
+        }
+
+        /* ==========================================================================
+           8. 画面切り替え・モーダル操作・初期化実行
+           ========================================================================== */
+        function switchView(viewName, tabEl) {
+            document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active-view'));
+            document.getElementById(`view-${viewName}`).classList.add('active-view');
+
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            tabEl.classList.add('active');
+
+            if (viewName === 'schedule') renderManageLists();
+            if (viewName === 'cases') renderCaseButtonsAndList();
+            if (viewName === 'action') renderActionDashboard();
+            if (viewName === 'compare') {
+                renderTimeline();
+                renderSummary();
+                renderQuizList();
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function switchCompareMode(mode, el) {
+            document.querySelectorAll('.toggle-item').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+
+            document.getElementById('compare-sub-today').style.display = (mode === 'today') ? 'block' : 'none';
+            document.getElementById('compare-sub-summary').style.display = (mode === 'summary') ? 'block' : 'none';
+            document.getElementById('compare-sub-quiz').style.display = (mode === 'quiz') ? 'block' : 'none';
+
+            if (mode === 'summary') renderSummary();
+            if (mode === 'quiz') renderQuizList();
+        }
+
+        function openAddModal() {
+            document.getElementById('input-title').value = '';
+            document.getElementById('add-modal').classList.add('modal-open');
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-modal').classList.remove('modal-open');
+        }
+
+        function saveScheduleItem() {
+            const title = document.getElementById('input-title').value.trim();
+            const category = document.getElementById('input-category').value;
+            const start = parseFloat(document.getElementById('input-start').value);
+            const end = parseFloat(document.getElementById('input-end').value);
+
+            if (!title) {
+                alert('内容・タイトルを入力してください。');
+                return;
+            }
+            if (isNaN(start) || isNaN(end) || start >= end || start < 0 || end > 24) {
+                alert('開始時間と終了時間を正しく設定してください（0〜24の間、開始＜終了）。');
+                return;
+            }
+
+            userPlanData.push({
+                id: Date.now(),
+                title,
+                category,
+                start,
+                end,
+                desc: 'あなたが登録した予定'
+            });
+
+            saveToStorage();
+            renderTimeline();
+            renderManageLists();
+            renderSummary();
+            closeAddModal();
+        }
+
+        function deletePlanItem(id) {
+            userPlanData = userPlanData.filter(item => item.id !== id);
+            saveToStorage();
+            renderTimeline();
+            renderManageLists();
+            renderSummary();
+        }
+
+        function openNewCaseModal() {
+            document.getElementById('case-short-name').value = '';
+            document.getElementById('case-full-title').value = '';
+            document.getElementById('case-summary-desc').value = '';
+            document.getElementById('case-source-text').value = '';
+            document.getElementById('temp-block-title').value = '';
+            tempNewCaseBlocks = [];
+            renderTempBlocksList();
+            document.getElementById('new-case-modal').classList.add('modal-open');
+        }
+
+        function closeNewCaseModal() {
+            document.getElementById('new-case-modal').classList.remove('modal-open');
+        }
+
+        function addTempCaseBlock() {
+            const title = document.getElementById('temp-block-title').value.trim();
+            const category = document.getElementById('temp-block-cat').value;
+            const start = parseFloat(document.getElementById('temp-block-start').value);
+            const end = parseFloat(document.getElementById('temp-block-end').value);
+
+            if (!title) {
+                alert('活動内容を入力してください（例：ミシン作業、睡眠など）。');
+                return;
+            }
+            if (isNaN(start) || isNaN(end) || start >= end || start < 0 || end > 24) {
+                alert('開始時間と終了時間を正しく設定してください（0〜24の間、開始＜終了）。');
+                return;
+            }
+
+            tempNewCaseBlocks.push({
+                title,
+                category,
+                start,
+                end,
+                desc: `${title}（${formatTime(start)}〜${formatTime(end)}）`
+            });
+
+            document.getElementById('temp-block-title').value = '';
+            renderTempBlocksList();
+        }
+
+        function removeTempBlock(idx) {
+            tempNewCaseBlocks.splice(idx, 1);
+            renderTempBlocksList();
+        }
+
+        function renderTempBlocksList() {
+            const listEl = document.getElementById('temp-blocks-list');
+            if (tempNewCaseBlocks.length === 0) {
+                listEl.innerHTML = '<p style="margin:0; color:#94a3b8;">まだ時間帯が追加されていません（最低1つ追加してください）</p>';
+                return;
+            }
+            const sorted = [...tempNewCaseBlocks].sort((a, b) => a.start - b.start);
+            listEl.innerHTML = sorted.map((b, i) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; padding:6px 8px; border-radius:6px; margin-bottom:4px; border:1px solid #e2e8f0;">
+                    <span><strong>${formatTime(b.start)}-${formatTime(b.end)}</strong> ${b.title}</span>
+                    <span style="color:#ef4444; font-weight:800; cursor:pointer;" onclick="removeTempBlock(${i})">✕</span>
+                </div>
+            `).join('');
+        }
+
+        function saveNewCustomCase() {
+            const shortName = document.getElementById('case-short-name').value.trim();
+            const fullTitle = document.getElementById('case-full-title').value.trim() || shortName;
+            const summaryDesc = document.getElementById('case-summary-desc').value.trim() || '自分で調査・登録した比較事例';
+            const sourceText = document.getElementById('case-source-text').value.trim() || 'ユーザー調査による登録データ';
+
+            if (!shortName) {
+                alert('ボタン用の短い名前を入力してください（例：ナッツ加工の子）。');
+                return;
+            }
+            if (tempNewCaseBlocks.length === 0) {
+                alert('1日のスケジュールを最低1つ追加してください。');
+                return;
+            }
+
+            const newKey = 'custom_' + Date.now();
+            customCasesData[newKey] = {
+                key: newKey,
+                icon: '🌏',
+                name: shortName,
+                fullTitle: fullTitle,
+                severityAlert: summaryDesc,
+                sourceName: sourceText,
+                summaryDesc: summaryDesc,
+                isLocked: false,
+                schedule: tempNewCaseBlocks
+            };
+
+            saveToStorage();
+            closeNewCaseModal();
+            selectActualCase(newKey);
+            switchView('compare', document.querySelectorAll('.nav-tab')[0]);
+        }
+
+        function deleteCustomCase(key) {
+            if (!confirm('この自作事例を削除しますか？')) return;
+            delete customCasesData[key];
+            saveToStorage();
+            if (currentCaseKey === key) {
+                selectActualCase('cacao');
+            } else {
+                renderCaseButtonsAndList();
+            }
+        }
+
+        function loadActualCaseAndMove(caseKey) {
+            selectActualCase(caseKey);
+            switchView('compare', document.querySelectorAll('.nav-tab')[0]);
+        }
+
+        function resetDemoData() {
+            userPlanData = JSON.parse(JSON.stringify(DEFAULT_PLAN));
+            saveToStorage();
+            renderTimeline();
+            renderManageLists();
+            renderSummary();
+            alert('あなたの予定を初期データに戻しました。');
+        }
+
+        /* 初期化実行 */
+        window.addEventListener('DOMContentLoaded', () => {
+            initGridAndAxis();
+            selectActualCase('cacao');
+            renderQuizList();
+            renderActionDashboard();
+        });
+    </script>
+</body>
+</html>
